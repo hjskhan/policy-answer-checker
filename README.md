@@ -92,6 +92,15 @@ A claim can also be `OFF_TOPIC`, when nothing in the policy is about it. An answ
           Verdict + policy text + reason
 ```
 
+## Models
+
+The checker does not use an LLM and does not call any LLM API, so there is no API key and no cost per check. It uses two small open models from Hugging Face, and both run on your CPU through ONNX Runtime. Your policy and answers stay on your machine:
+
+| Job | Model |
+|---|---|
+| Search: find the closest policy passages | [sentence-transformers/all-MiniLM-L6-v2](https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2) |
+| Judge: does a passage back the claim or conflict with it | [cross-encoder/nli-deberta-v3-xsmall](https://huggingface.co/cross-encoder/nli-deberta-v3-xsmall) |
+
 ## How it works
 
 1. **Read.** The policy becomes one passage per sentence. A bullet is joined to the line that introduces it.
